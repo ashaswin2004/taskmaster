@@ -444,9 +444,9 @@ export class TaskListComponent implements OnInit {
     this.updateFilteredTasks();
   }
 
-  toggleTaskStatus(task: Task): void {
+  async toggleTaskStatus(task: Task): Promise<void> {
     const newStatus = task.status === 'completed' ? 'pending' : 'completed';
-    this.taskService.updateTask(task.id, {
+    await this.taskService.updateTask(task.id, {
       title: task.title,
       description: task.description,
       priority: task.priority,
@@ -455,9 +455,9 @@ export class TaskListComponent implements OnInit {
     });
   }
 
-  deleteTask(taskId: string): void {
+  async deleteTask(taskId: string): Promise<void> {
     if (confirm('Are you sure you want to delete this task?')) {
-      this.taskService.deleteTask(taskId);
+      await this.taskService.deleteTask(taskId);
     }
   }
 

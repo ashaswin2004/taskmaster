@@ -401,17 +401,17 @@ export class TaskFormComponent implements OnInit {
     return !!(field && field.invalid && (field.dirty || field.touched));
   }
 
-  onSubmit(): void {
+  async onSubmit(): Promise<void> {
     if (this.taskForm.valid && !this.isSubmitting) {
       this.isSubmitting = true;
-      
+
       try {
         if (this.isEditMode && this.taskId) {
-          this.taskService.updateTask(this.taskId, this.taskForm.value);
+          await this.taskService.updateTask(this.taskId, this.taskForm.value);
         } else {
-          this.taskService.addTask(this.taskForm.value);
+          await this.taskService.addTask(this.taskForm.value);
         }
-        
+
         this.router.navigate(['/tasks']);
       } catch (error) {
         console.error('Error saving task:', error);

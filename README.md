@@ -24,7 +24,7 @@ A modern, responsive task management web application built with Angular 20, feat
 - **Angular 20**: Built with the latest Angular version
 - **Reactive Forms**: Form validation and real-time feedback
 - **Angular Router**: Navigation between different views
-- **Local Storage**: Persistent data storage in browser
+- **Supabase Integration**: Real-time database with PostgreSQL backend
 - **TypeScript**: Full type safety throughout the application
 - **Standalone Components**: Modern Angular architecture
 
@@ -41,6 +41,12 @@ A modern, responsive task management web application built with Angular 20, feat
    ```bash
    npm install
    ```
+4. Set up Supabase database:
+   - Create a new project at https://supabase.com
+   - Go to SQL Editor in your Supabase dashboard
+   - Run the SQL commands from `supabase-schema.sql` to create the tasks table
+   - Copy your project URL and anon key from Settings > API
+   - Update the credentials in `src/services/task.service.ts`
 
 ### Running the Application
 1. Start the development server:
@@ -111,7 +117,8 @@ src/
 ## Technical Implementation
 
 ### Data Management
-- Tasks are stored in browser's localStorage for persistence
+- Tasks are stored in Supabase PostgreSQL database for persistence
+- Real-time data synchronization across devices
 - TaskService manages all CRUD operations
 - Reactive data flow using RxJS observables
 
